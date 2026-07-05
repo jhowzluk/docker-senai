@@ -1,0 +1,25 @@
+services:
+  banco:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_PASSWORD: senha123
+      POSTGRES_DB: persistencia
+    volumes:
+      - dados_pg:/var/lib/postgresql/data
+    networks:
+      - rede_interna
+
+  adminer:
+    image: adminer:latest
+    ports:
+      - "8081:8080"
+    networks:
+      - rede_interna
+    depends_on:
+      - banco
+
+volumes:
+  dados_pg:
+
+networks:
+  rede_interna:

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Módulo 05 — Ambiente Docker</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+      background: #f4f7f6;
+      color: #333;
+    }
+    h1 {
+      color: #0066cc;
+    }
+    button {
+      padding: 10px 15px;
+      font-size: 16px;
+      background: #0066cc;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0052a3;
+    }
+    pre {
+      background: #272822;
+      color: #f8f8f2;
+      padding: 15px;
+      border-radius: 4px;
+      margin-top: 20px;
+      overflow-x: auto;
+    }
+  </style>
+</head>
+<body>
+  <h1>Ambiente Docker do Módulo 05</h1>
+  <p>Frontend estático servido pelo Nginx, que também faz proxy reverso para a API.</p>
+  <button onclick="checar()">Checar API</button>
+  <pre id="saida">Clique no botão para checar o status da API...</pre>
+
+  <script>
+    async function checar() {
+      try {
+        const resposta = await fetch("/api/status");
+        const dados = await resposta.json();
+        document.getElementById("saida").textContent = JSON.stringify(dados, null, 2);
+      } catch (err) {
+        document.getElementById("saida").textContent = "Erro ao conectar com a API: " + err.message;
+      }
+    }
+  </script>
+</body>
+</html>

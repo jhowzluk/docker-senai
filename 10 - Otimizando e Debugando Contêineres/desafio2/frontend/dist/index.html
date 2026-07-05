@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catálogo — Desafio 2</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 40px;
+      background: #0f172a;
+      color: #f8fafc;
+    }
+    h1 {
+      color: #38bdf8;
+      border-bottom: 2px solid #334155;
+      padding-bottom: 10px;
+    }
+    p {
+      color: #94a3b8;
+    }
+    ul {
+      list-style-type: none;
+      padding: 0;
+    }
+    li {
+      background: #1e293b;
+      padding: 15px;
+      margin: 10px 0;
+      border-radius: 6px;
+      border: 1px solid #334155;
+      display: flex;
+      justify-content: space-between;
+      max-width: 500px;
+    }
+    .preco {
+      color: #10b981;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>Catálogo de Produtos</h1>
+  <p>Frontend (build estático) servido pelo Nginx, consumindo a API Node via <code>/api</code>.</p>
+  <ul id="lista">Carregando produtos...</ul>
+
+  <script>
+    async function carregar() {
+      try {
+        const resposta = await fetch("/api/produtos");
+        const produtos = await resposta.json();
+        const lista = document.getElementById("lista");
+        lista.innerHTML = "";
+        for (const p of produtos) {
+          const item = document.createElement("li");
+          
+          const nomeSpan = document.createElement("span");
+          nomeSpan.textContent = p.nome;
+          
+          const precoSpan = document.createElement("span");
+          precoSpan.className = "preco";
+          precoSpan.textContent = `R$ ${p.preco.toFixed(2)}`;
+          
+          item.appendChild(nomeSpan);
+          item.appendChild(precoSpan);
+          lista.appendChild(item);
+        }
+      } catch (err) {
+        document.getElementById("lista").innerHTML = "<li style='color: #ef4444;'>Erro ao carregar produtos: " + err.message + "</li>";
+      }
+    }
+    carregar();
+  </script>
+</body>
+</html>
